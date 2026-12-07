@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="description" content="Productos, descripciones y precios de Tisiotto en San Luis.">
+  <title>Menú Tisiotto — Productos y precios</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0d0c;--panel:#151514;--panel2:#1b1a18;--line:#302e29;--ink:#f4f3ef;--muted:#aaa9a3;--gold:#d0aa5b;--gold2:#c59a40;--green:#23c967}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1060px,calc(100% - 40px));margin:0 auto}
+    .topline{padding:8px 16px;text-align:center;background:#141413;border-bottom:1px solid #242321;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:10;background:#0d0d0cf2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:23px;letter-spacing:-.06em}.brand img{width:34px;height:34px;object-fit:contain;border-radius:10px;background:#fff}.nav-actions{display:flex;align-items:center;gap:10px}.back,.order{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 15px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700}.back:hover{border-color:var(--gold);color:var(--gold)}.order{background:#f4f3ef;color:#111;border-color:#f4f3ef}.order:hover{background:var(--gold);border-color:var(--gold)}
+    .intro{padding:55px 0 26px;background:radial-gradient(ellipse at 70% 0%,#c59a401c,transparent 48%)}.kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.intro h1{margin:10px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,7vw,66px);line-height:1.02;letter-spacing:-.045em}.intro p{max-width:630px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}.menu-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 8px}.menu-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:#d5d3cd;background:#141413;font-size:11px;font-weight:700;transition:.18s}.menu-tab:hover,.menu-tab.active{border-color:var(--gold2);background:#292318;color:#fff}.menu-tab .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .menu-content{padding:20px 0 78px}.category-note{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:0 0 18px;color:var(--muted);font-size:11px}.category-note strong{color:var(--gold);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.group{margin:26px 0 35px}.group h2{display:flex;align-items:center;gap:12px;margin:0 0 13px;font-family:Georgia,'Times New Roman',serif;font-size:24px}.group h2:after{content:"";height:1px;flex:1;background:var(--line)}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{display:flex;justify-content:space-between;gap:18px;min-height:98px;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--panel),#111110)}.product-photo{width:96px;height:82px;flex:none;align-self:center;border-radius:9px;object-fit:cover;background:var(--panel2)}.product-info{min-width:0;flex:1}.product h3{margin:0 0 6px;font-size:13px;line-height:1.35}.product p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.price{align-self:flex-end;margin-left:auto;color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}.menu-footer{padding:20px 0 28px;border-top:1px solid var(--line);color:#85847e;font-size:10px}.menu-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.empty{padding:25px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
+    @media(max-width:640px){.wrap{width:min(100% - 28px,500px)}.nav{height:62px}.brand{font-size:20px}.brand img{width:31px;height:31px}.back,.order{min-height:36px;padding:0 11px;font-size:10px}.intro{padding:38px 0 19px}.intro h1{font-size:clamp(39px,11vw,54px)}.intro p{font-size:12px}.menu-tabs{gap:7px;margin-top:18px}.menu-tab{padding:9px 11px;font-size:10px}.products{grid-template-columns:1fr;gap:8px}.product{min-height:unset;padding:13px;gap:10px}.product-photo{width:76px;height:68px}.product h3{font-size:12px}.product p{font-size:10px}.price{font-size:12px}.group{margin:21px 0 27px}.group h2{font-size:21px}.category-note{align-items:flex-start;flex-direction:column;gap:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+      @media(max-width:640px){.product{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:7px 12px;padding:13px}.product.has-photo{grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto}.product.has-photo .product-photo{grid-column:1;grid-row:1 / span 2;width:76px;height:76px;align-self:center}.product.has-photo .product-info{grid-column:2;grid-row:1}.product.has-photo .price{grid-column:2;grid-row:2;justify-self:start;align-self:end;margin:8px 0 0}.product:not(.has-photo){display:flex;align-items:center}.product:not(.has-photo) .price{align-self:flex-end}}
+  </style>
+</head>
+<body>
+  <div class="topline">Tisiotto · San Luis · Hecho para compartir</div>
+  <header><nav class="wrap nav" aria-label="Navegación del catálogo"><a class="brand" href="index.html#inicio"><img src="assets/tisiotto-logo.png" alt="">tisiotto</a><div class="nav-actions"><a class="back" href="index.html#inicio">← Volver al inicio</a><a class="order" id="order-link" href="https://www.pedidosya.com.ar/restaurantes/san-luis/tisiotto-42d39f49-29eb-45f2-9c20-f2b64f4d4033-menu" target="_blank" rel="noopener noreferrer">Pedir en PedidosYa ↗</a></div></nav></header>
+  <main class="wrap">
+    <section class="intro"><span class="kicker">Menú Tisiotto · San Luis</span><h1 id="page-title">Productos de Tisiotto</h1><p id="page-description">Elegí una categoría para ver los productos, sus descripciones y precios publicados en PedidosYa.</p><nav class="menu-tabs" id="menu-tabs" aria-label="Categorías del menú"></nav></section>
+    <section class="menu-content" aria-live="polite"><div class="category-note"><strong id="category-label"></strong><span>Precios consultados en PedidosYa; pueden variar según disponibilidad.</span></div><div id="product-groups"></div></section>
+  </main>
+  <footer class="menu-footer"><div class="wrap"><span>© 2026 Tisiotto</span><span>Belgrano 1753 · San Luis</span></div></footer>
+  <script>
+    const p=(name,description,price,image=null)=>({name,description,price,image});
+    const data={
+      panaderia:{title:'Panadería',description:'Facturas, medialunas, tortitas, panificados y tartas dulces de Tisiotto.',order:'main',groups:[
+        {name:'Panadería',items:[
+          p('Facturas docena surtida','12 unidades surtidas: pastelera, dulce de leche, membrillo, vigilante y medialuna tradicional.',13000,'assets/pan-facturas-docena-surtida.png'),
+          p('Factura medialuna','Clásica medialuna con receta tradicional, única en su estilo.',1400,'assets/pan-factura-medialuna.png'),
+          p('Factura vigilante (unidad)','Una deliciosa factura vigilante con receta tradicional.',1400,'assets/pan-factura-vigilante.png'),
+          p('Factura crema pastelera','Factura con crema pastelera casera, hecha por Tisiotto.',1400,'assets/pan-factura-crema-pastelera.png'),
+          p('Factura membrillo y crema','Factura de crema pastelera y membrillo; crocante por fuera y suave por dentro.',1400,'assets/pan-factura-membrillo-crema.png'),
+          p('Factura dulce de leche','Factura tradicional de dulce de leche, cubierta suavemente con azúcar impalpable.',1400,'assets/pan-factura-dulce-leche.png'),
+          p('Docena de medialunas premium','Medialuna con más huevo y leche, elaborada con un procedimiento cuidado. 10% de descuento publicado.',15300,'assets/pan-medialunas-docena-premium.png'),
+          p('Medialuna premium (unidad)','Medialuna premium por unidad.',1500,'assets/pan-medialuna-premium-unidad.png'),
+          p('Media docena de medialunas premium','6 medialunas premium.',8000,'assets/pan-medialunas-media-docena-premium.png'),
+          p('1/4 de mini mantecas','250 g de tortitas mini de manteca.',2200,'assets/pan-mini-mantecas.png'),
+          p('1/4 de tortitas de manteca','250 g de tortitas de manteca.',2200,'assets/pan-tortitas-manteca.png'),
+          p('1/4 de raspaditas','250 g de tortitas de grasa.',1700,'assets/pan-raspaditas.png'),
+          p('1/4 de pinchaditas','250 g de tortitas chiquitas de grasa.',1700,'assets/pan-pinchaditas.png'),
+          p('1/4 de tortitas larguitas','250 g de tortitas larguitas de grasa.',1700,'assets/pan-tortitas-larguitas.png'),
+          p('1/4 de pan','250 g de pan.',700,'assets/pan-1-4-pan.png')
+        ]},
+        {name:'Tartas dulces',items:[
+          p('Tarta de frutilla chica','Tarta individual de crema y frutilla.',8000,'assets/tarta-frutilla.png'),
+          p('Tarta de cabsha chica','Tarta individual de dulce de leche y ganache de chocolate.',8000,'assets/tarta-cabsha.png'),
+          p('Tarta lemon pie chica','Tarta individual de crema de limón y merengue italiano.',8000,'assets/tarta-lemon-pie.png'),
+          p('Tarta de ricota chica','Tarta de ricota y azúcar impalpable.',8000,'assets/tarta-ricota.png'),
+          p('Tarta de chocotorta chica','Galletas de chocolate con queso crema y dulce de leche, porción individual.',8500,'assets/tarta-chocotorta.png')
+        ]}
+      ]},
+      rotiseria:{title:'Rotisería',description:'Pizzas, empanadas y bebidas disponibles en el menú de Tisiotto.',order:'main',groups:[
+        {name:'Pizzas',items:[
+          p('Pizza muzzarella','Masa con 48 h de elaboración, salsa de tomate, 400 g de muzzarella, aceitunas y especias Tisiotto. El local recomienda no cortarla antes del envío.',19000,'assets/pizza-muzarella.png'),
+          p('Pizza muzzarella y morrón','Masa con 48 h de elaboración, salsa de tomate, 400 g de muzzarella, morrones anchos y especias Tisiotto.',21000,'assets/pizza-muzarella-morron.png'),
+          p('Pizza especial de jamón','Salsa de tomate, jamón cocido, 300 g de muzzarella, morrón y especias Tisiotto.',22000,'assets/pizza-especial-jamon.png'),
+          p('Pizza de jamón crudo y rúcula','Masa con 48 h de elaboración, muzzarella, especias Tisiotto, jamón crudo y abundante rúcula.',25000,'assets/pizza-jamon-crudo-rucula.png'),
+          p('Pizza cuatro quesos','Salsa de tomate, 400 g de quesos: muzzarella, queso barra, roquefort y holanda, con especias Tisiotto.',23400,'assets/pizza-cuatro-quesos.png'),
+          p('Pizza napolitana','Masa con 48 h de elaboración, salsa de tomate, 400 g de muzzarella, rodajas de tomate y chimi Tisiotto.',22000,'assets/pizza-napolitana.png'),
+          p('Pizza sin queso','Salsa, jamón cocido, huevo, morrón, jamón crudo y aceituna.',20000,'assets/pizza-sin-queso.png'),
+          p('Pizza fugazza','Pizza con cebolla.',19000,'assets/pizza-fugazza.png')
+        ]},
+        {name:'Empanadas',items:[
+          p('Empanada criolla frita','De carne, por unidad; estilo criollo tradicional, cocinada frita.',1800,'assets/empanada-criolla-frita.png'),
+          p('Empanada criolla al horno','De carne, por unidad; estilo criollo tradicional, cocinada al horno.',1800,'assets/empanada-criolla-horno.png'),
+          p('Empanada de jamón y queso al horno','Empanada de jamón y queso por unidad, cocinada al horno.',1800,'assets/empanada-jamon-queso-horno.png'),
+          p('Empanada de jamón y queso frita','Empanada de jamón y queso por unidad, cocinada frita.',1800,'assets/empanada-jamon-queso-frita.png'),
+          p('Docena de empanadas de carne','12 empanadas fritas o al horno.',15000,'assets/empanada-docena-carne.png'),
+          p('Empanada de pollo al horno','De pollo, por unidad; relleno jugoso y bien condimentado, cocinada al horno.',1800,'assets/empanada-pollo-horno.png'),
+          p('Empanada de pollo frita','De pollo, por unidad; relleno jugoso y bien condimentado, cocinada frita.',1800,'assets/empanada-pollo-frita.png'),
+          p('Docena de empanadas de pollo','12 empanadas de pollo al horno o fritas.',15000,'assets/empanada-docena-pollo.png'),
+          p('Docena de empanadas de jamón y queso','12 unidades de jamón y queso, fritas o al horno.',15000,'assets/empanada-docena-jamon-queso.png'),
+          p('Media docena de carne','6 empanadas de carne criolla.',8000,'assets/empanada-media-docena-carne.png'),
+          p('Media docena de jamón y queso','6 empanadas de jamón y queso, fritas o al horno.',8000,'assets/empanada-media-docena-jamon-queso.png'),
+          p('Media docena de pollo','6 empanadas de pollo, fritas o al horno.',8000,'assets/empanada-media-docena-pollo.png')
+        ]},
+        {name:'Bebidas',items:[
+          p('Sprite Lima-Limón (354 ml)','Gaseosa.',2100,'assets/bebida-sprite-354.png'),p('Coca-Cola (500 ml)','Gaseosa.',2500,'assets/bebida-coca-cola-500.png'),p('Coca-Cola Zero (500 ml)','Gaseosa.',2500,'assets/bebida-coca-zero-500.png'),p('Sprite Lima-Limón (500 ml)','Gaseosa.',2600,'assets/bebida-sprite-500.png'),p('Coca-Cola (1 L)','Gaseosa.',3700,'assets/bebida-coca-cola-1l.png'),p('Sprite Lima-Limón (1 L)','Gaseosa.',4000,'assets/bebida-sprite-1l.png'),p('Sprite Lima-Limón (1.5 L)','Gaseosa.',5000,'assets/bebida-sprite-15l.png'),p('Coca-Cola Zero (2.25 L)','Gaseosa.',6800,'assets/bebida-coca-zero-225l.png')
+        ]}
+      ]},
+      sangucheria:{title:'Sanguchería',description:'Sándwiches de miga y sanguches preparados por Tisiotto.',order:'main',groups:[
+        {name:'Sándwiches de miga',items:[
+          p('Especial de jamón y queso','De miga, elaborado a diario con pan suave, jamón y queso. Para reuniones, picadas o una comida rápida.',2800,'assets/miga-especial-jamon-queso.png'),
+          p('Común de milán y queso','De miga, elaborado a diario con pan suave, salame y queso.',2500,'assets/miga-comun-milan-queso.png'),
+          p('Especial de primavera','Pan de miga suave, jamón, queso, aceituna, lechuga y morrón.',2800,'assets/miga-especial-primavera.png'),
+          p('Especial de verdura','Pan de miga suave, jamón, queso, lechuga y tomate.',2800,'assets/miga-especial-verdura.png'),
+          p('Especial de jamón crudo y queso','Pan de miga suave, jamón crudo y queso.',2800,'assets/miga-especial-jamon-crudo.png'),
+          p('Especial cervecero','Pan de miga de salvado, jamón crudo y queso.',2800,'assets/miga-especial-cervecero.png'),
+          p('Especial de atún y queso','Pan de miga suave, atún y queso.',2800,'assets/miga-especial-atun-queso.png'),
+          p('Especial de roquefort','Pan de miga suave, roquefort y queso barra.',2800,'assets/miga-especial-roquefort.png'),
+          p('Especial vegetariano','Miga de salvado, queso, lechuga y tomate.',2800,'assets/miga-especial-vegetariano.png'),
+          p('Media docena común','Media docena a elección de salame con queso y paleta con queso.',12300,'assets/miga-media-docena-comun.png'),
+          p('Media docena de jamón y queso','6 sándwiches de jamón cocido y queso.',15900,'assets/miga-media-docena-jamon-queso.png'),
+          p('Una docena común','Una docena a elección de salame con queso y paleta con queso.',22400,'assets/miga-docena-comun.png'),
+          p('Una docena de jamón y queso','12 sándwiches de miga de jamón cocido y queso.',27900,'assets/miga-docena-jamon-queso.png'),
+          p('Especial de morrón y huevo','Pan de miga suave, jamón, queso, morrón y huevo.',2800,'assets/miga-especial-morron-huevo.png'),
+          p('Sándwich de paleta y queso','De miga, elaborado a diario con pan suave, paleta y queso.',2500,'assets/miga-especial-jamon-queso.png')
+        ]},
+        {name:'Sanguches',items:[
+          p('Sánguche de milanesa clásico','Sánguche de 18 cm con 150 g de milanesa, lechuga y tomate.',14700,'assets/sanguche-milanesa-clasico.png'),
+          p('Sánguche milanesa plus','Sánguche de 18 cm con 150 g de milanesa, huevo, queso, paleta, tomate, lechuga y chimi Tisiotto.',16000,'assets/sanguche-milanesa-plus.png'),
+          p('Sánguche hamburguesa clásica','Sánguche con 150 g de carne, tomate y lechuga.',12300,'assets/sanguche-hamburguesa-clasica.png'),
+          p('Sánguche hamburguesa plus','Sánguche con 150 g de carne, tomate, lechuga, huevo, paleta y queso con chimi Tisiotto.',16000,'assets/sanguche-hamburguesa-plus.png')
+        ]}
+      ]},
+      heladeria:{title:'Heladería artesanal',description:'Helados artesanales en potes y combos para compartir.',order:'helados',groups:[
+        {name:'Promos para compartir',items:[
+          p('Combo 2 kg de helado','Excelente opción para compartir o tener como stock, rinde entre 8 y 10 porciones generosas.',46000,'assets/helado-combo-2kg.png')
+        ]},
+        {name:'Helados',items:[
+          p('Helado pote 1/4 kg','Helado artesanal elaborado con ingredientes premium; tamaño ideal para un antojo dulce.',9000,'assets/helado-pote-14kg.png'),
+          p('Helado pote 1/2 kg','Helado artesanal elaborado con ingredientes premium, ideal para compartir.',13500,'assets/helado-pote-12kg.png'),
+          p('Helado pote 1 kg','Helado artesanal elaborado con ingredientes premium, ideal para llevar el postre a una juntada.',26000,'assets/helado-pote-1kg.png')
+        ]}
+      ]}
+    };
+    const categories=[['panaderia','Panadería'],['rotiseria','Rotisería'],['sangucheria','Sanguchería'],['heladeria','Heladería artesanal']];
+    const params=new URLSearchParams(location.search);let selected=params.get('categoria');if(!data[selected])selected='panaderia';
+    const mainUrl='https://www.pedidosya.com.ar/restaurantes/san-luis/tisiotto-42d39f49-29eb-45f2-9c20-f2b64f4d4033-menu';const iceUrl='https://www.pedidosya.com.ar/restaurantes/san-luis/tisiotto-helados-d215f751-d121-4f8d-a0be-f92c9b0e9a97-menu';
+    const tabBox=document.getElementById('menu-tabs');
+    categories.forEach(([key,label])=>{const a=document.createElement('a');a.className='menu-tab'+(key===selected?' active':'');a.href='catalogo.html?categoria='+key;a.innerHTML='<span class="dot" aria-hidden="true"></span>'+label;tabBox.append(a)});
+    const current=data[selected];document.title=current.title+' — Menú Tisiotto';document.getElementById('page-title').textContent=current.title;document.getElementById('page-description').textContent=current.description;document.getElementById('category-label').textContent=current.title;document.getElementById('order-link').href=current.order==='helados'?iceUrl:mainUrl;
+    const groups=document.getElementById('product-groups');const money=value=>'$'+Number(value||0).toLocaleString('es-AR');
+    current.groups.forEach(group=>{const section=document.createElement('section');section.className='group';const h=document.createElement('h2');h.textContent=group.name;section.append(h);const grid=document.createElement('div');grid.className='products';group.items.forEach(item=>{const card=document.createElement('article');card.className='product';if(item.image){card.classList.add('has-photo');const photo=document.createElement('img');photo.className='product-photo';photo.src=item.image;photo.alt='Foto de '+item.name;photo.loading='lazy';card.append(photo)}const info=document.createElement('div');info.className='product-info';const name=document.createElement('h3');name.textContent=item.name;const description=document.createElement('p');description.textContent=item.description;info.append(name,description);const price=document.createElement('span');price.className='price';price.textContent=money(item.price);card.append(info,price);grid.append(card)});section.append(grid);groups.append(section)});  </script>
+</body>
+</html>
