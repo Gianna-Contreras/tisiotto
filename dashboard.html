@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="description" content="Panel de administración de Estación B: café, desayunos, almuerzos y meriendas. Datos de demostración.">
+  <title>Panel · Estación B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0d0d0c;--panel:#171716;--panel2:#1b1b19;--line:#30302e;--line2:#3a3a36;--ink:#f4f3ef;--muted:#aaa9a3;--faint:#77766f;--gold:#d0aa5b;--gold2:#c59a40;--green:#23c967;--red:#e05b4b;--blue:#6e91c6}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+    ::selection{background:#c59a4055}
+    .wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
+
+    /* ---------- Iconos ---------- */
+    .icon-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+    .ui-icon{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+    /* ---------- Layout ---------- */
+    .layout{display:flex;min-height:100vh}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:232px;background:#111110;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:40;padding:22px 14px;gap:6px}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 20px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#161411;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:800;font-size:19px}
+    .brand strong{font-size:19px;font-weight:700;letter-spacing:-.04em;display:block;line-height:1}
+    .brand small{display:block;font-size:9px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+    .nav-label{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:14px 10px 6px}
+    .nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;text-align:left;transition:.18s}
+    .nav-item:hover{color:var(--ink);background:#1a1a18}
+    .nav-item.active{color:var(--ink);background:#211d14;border-color:#51452e}
+    .nav-item.active .ui-icon{color:var(--gold)}
+    .nav-item .ui-icon{color:var(--faint)}
+    .nav-badge{margin-left:auto;font-size:10px;font-weight:800;background:#c59a4026;color:var(--gold);border:1px solid #51452e;border-radius:99px;padding:2px 7px}
+    .sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 4px;color:var(--faint);font-size:10px;line-height:1.6}
+    .sidebar-foot b{color:var(--muted);display:block;font-size:11px}
+
+    .main{flex:1;margin-left:232px;min-width:0;display:flex;flex-direction:column}
+    .topbar{position:sticky;top:0;z-index:30;height:66px;background:#0d0d0ce8;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);display:flex;align-items:center;gap:16px;padding:0 26px}
+    .topbar h1{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:0;white-space:nowrap}
+    .topbar .subtitle{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+    .search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-width:210px}
+    .search input{background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:12px;width:100%}
+    .search input::placeholder{color:var(--faint)}
+    .icon-btn{position:relative;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--muted);transition:.18s}
+    .icon-btn:hover{color:var(--gold);border-color:#51452e}
+    .icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--panel)}
+    .topbar-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#c59a40,#8a6a24);color:#161411;font-weight:800;font-size:12px;display:grid;place-items:center}
+
+    .content{padding:28px 0 60px}
+    .view{display:none}.view.active{display:block;animation:viewIn .3s ease}
+    @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+    /* ---------- Componentes ---------- */
+    .grid-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .kpi{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 18px;position:relative;overflow:hidden}
+    .kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gold);opacity:.7}
+    .kpi-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:7px}
+    .kpi-label .ui-icon{width:15px;height:15px;color:var(--gold)}
+    .kpi-value{font-size:27px;font-weight:800;letter-spacing:-.03em;margin:9px 0 5px}
+    .kpi-delta{font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 8px}
+    .kpi-delta.up{color:var(--green);background:#23c96714}
+    .kpi-delta.down{color:var(--red);background:#e05b4b14}
+    .kpi-sub{font-size:10px;color:var(--faint);margin-top:7px}
+
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .panel-head h2{font-size:14px;font-weight:700;margin:0;letter-spacing:-.01em}
+    .panel-head .hint{font-size:10.5px;color:var(--faint)}
+    .link-more{font-size:11px;font-weight:700;color:var(--gold)}
+
+    .row-2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .stack{display:flex;flex-direction:column;gap:14px}
+
+    /* Gráfico de barras */
+    .bar-chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:8px}
+    .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+    .bar{width:100%;max-width:38px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#e0c58e,var(--gold2));position:relative;transition:.25s;min-height:4px}
+    .bar:hover{filter:brightness(1.15)}
+    .bar.dim{background:#3a3428}
+    .bar.today{background:linear-gradient(180deg,#fff3d6,var(--gold))}
+    .bar-col span{font-size:9.5px;color:var(--faint);font-weight:600;white-space:nowrap}
+    .bar-col b{font-size:10px;font-weight:700;color:var(--muted);position:absolute;top:-17px;left:50%;transform:translateX(-50%);opacity:0;transition:.2s}
+    .bar-col:hover b{opacity:1}
+
+    /* Donut */
+    .donut-wrap{display:flex;align-items:center;gap:22px}
+    .donut{width:132px;height:132px;border-radius:50%;flex:none;position:relative}
+    .donut:after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--panel)}
+    .donut-center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center}
+    .donut-center b{font-size:17px;display:block;letter-spacing:-.02em}
+    .donut-center small{font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+    .legend{display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+    .legend-item{display:flex;align-items:center;gap:9px;font-size:11.5px}
+    .legend-dot{width:9px;height:9px;border-radius:3px;flex:none}
+    .legend-item span{color:var(--muted);flex:1}
+    .legend-item b{font-weight:700}
+
+    /* Listas */
+    .top-list{display:flex;flex-direction:column}
+    .top-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .top-item:last-child{border-bottom:0}
+    .top-rank{width:26px;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--gold);flex:none}
+    .top-name{flex:1;min-width:0}
+    .top-name strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-name small{color:var(--faint);font-size:10px}
+    .top-bar{width:90px;height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;flex:none}
+    .top-bar i{display:block;height:100%;border-radius:99px;background:var(--gold)}
+    .top-val{font-size:12px;font-weight:700;width:64px;text-align:right;flex:none}
+
+    /* Estado local */
+    .open-card{display:flex;align-items:center;gap:16px}
+    .pulse{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #23c96766;animation:pulse 2s infinite;flex:none}
+    @keyframes pulse{70%{box-shadow:0 0 0 9px #23c96700}100%{box-shadow:0 0 0 0 #23c96700}}
+    .open-card h3{margin:0;font-size:15px}
+    .open-card p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+
+    /* Tablas */
+    .table-wrap{overflow-x:auto;margin:0 -20px;padding:0 20px}
+    table{width:100%;border-collapse:collapse;min-width:640px}
+    th{text-align:left;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+    td{padding:12px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
+    tr:last-child td{border-bottom:0}
+    tbody tr{transition:background .15s}
+    tbody tr:hover{background:#1c1c1a}
+    .cell-main strong{display:block;font-size:12.5px}
+    .cell-main small{color:var(--faint);font-size:10.5px}
+    .money{font-weight:700;white-space:nowrap}
+    .badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;border-radius:99px;padding:4px 10px;border:1px solid;white-space:nowrap}
+    .badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .badge.pending{color:var(--gold);border-color:#51452e;background:#c59a4012}
+    .badge.preparing{color:var(--blue);border-color:#3d5578;background:#6e91c612}
+    .badge.ready{color:var(--green);border-color:#2c5c3d;background:#23c96712}
+    .badge.done{color:var(--muted);border-color:var(--line2);background:#ffffff08}
+    .badge.cancelled{color:var(--red);border-color:#6e3530;background:#e05b4b12}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:99px;padding:7px 13px;font-size:11px;font-weight:700;transition:.18s}
+    .chip:hover{border-color:var(--gold2);color:var(--ink)}
+    .chip.active{background:var(--gold);border-color:var(--gold);color:#161411}
+    .empty{padding:34px;text-align:center;color:var(--faint);font-size:12.5px;border:1px dashed var(--line2);border-radius:13px}
+
+    /* Menú */
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .dish{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+    .dish:hover{border-color:#51452e;transform:translateY(-2px)}
+    .dish-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .dish h3{margin:0;font-size:13px;font-weight:700;line-height:1.35}
+    .dish .cat{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:5px}
+    .dish p{margin:0;font-size:11px;color:var(--muted);line-height:1.55;flex:1}
+    .dish-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+    .dish-price{font-size:13px;font-weight:800;color:var(--gold)}
+    .dish-stock{font-size:10px;font-weight:700;color:var(--green)}
+    .dish-stock.low{color:var(--gold)}
+    .dish-stock.out{color:var(--red)}
+
+    /* Reservas */
+    .day-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .day-chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 15px;text-align:center;min-width:64px;transition:.18s}
+    .day-chip small{display:block;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+    .day-chip b{display:block;font-size:15px;margin-top:3px}
+    .day-chip.active{border-color:var(--gold);background:#211d14}
+    .day-chip.active small,.day-chip.active b{color:var(--gold)}
+
+    .footer-note{margin-top:26px;text-align:center;color:var(--faint);font-size:10px;letter-spacing:.06em}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:980px){
+      .grid-kpi{grid-template-columns:repeat(2,1fr)}
+      .row-2,.row-3{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:860px){
+      .sidebar{position:static;width:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:6px;border-right:0;border-bottom:1px solid var(--line);order:2}
+      .layout{flex-direction:column}
+      .main{margin-left:0}
+      .brand{padding:4px 8px}
+      .nav-label,.sidebar-foot{display:none}
+      .nav-item{width:auto;white-space:nowrap;padding:9px 12px}
+      .nav-item .ui-icon{display:none}
+      .nav-badge{display:none}
+      .topbar{order:1;position:static}
+      .search{display:none}
+    }
+    @media(max-width:640px){
+      .wrap{width:min(100% - 28px,560px)}
+      .topbar{padding:0 14px;flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+      .topbar h1{font-size:15px}
+      .content{padding:20px 0 44px}
+      .grid-kpi{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr}
+      .kpi-value{font-size:23px}
+      .donut-wrap{flex-direction:column;text-align:center}
+      .legend{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10Z"/></symbol>
+    <symbol id="icon-cup" viewBox="0 0 24 24"><path d="M4 9h13v6.5A5.5 5.5 0 0 1 11.5 21h-3A5.5 5.5 0 0 1 3 15.5V9Z"/><path d="M17 10h1.6a2.4 2.4 0 0 1 0 4.8H17M7.5 5.5c0-1 .8-1 .8-2M12 5.5c0-1 .8-1 .8-2"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1.3 12H4.2L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20V10m5.5 10V4m5.5 16v-7m5.5 7V8"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9 9.8c0-1 1.3-1.7 3-1.7s3 .7 3 1.8-1.2 1.5-3 1.7-3 .8-3 1.8 1.3 1.7 3 1.7 3-.7 3-1.7"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 15.5v-5a6 6 0 1 0-12 0v5l-1.8 2.5h15.6L18 15.5Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8"/><path d="M15 7h5v5"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.8-3.3 2.8-5 5.5-5s4.7 1.7 5.5 5M16 5.8a3.2 3.2 0 0 1 0 5.9M18.5 14.9c1.5.7 2.5 2.2 3 4.6"/></symbol>
+    <symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="icon-cake" viewBox="0 0 24 24"><path d="M4 20h16v-8H4v8ZM4 12h16"/><path d="M12 12v-3m0 0c0-1.5 1-1.5 1-3m-1 3c0-1.5-1-1.5-1-3"/></symbol>
+  </svg>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Estación B, inicio del panel">
+        <span class="brand-mark">eB</span>
+        <span><strong>estación b</strong><small>panel del local</small></span>
+      </a>
+      <nav aria-label="Secciones del panel">
+        <p class="nav-label">Principal</p>
+        <button class="nav-item active" data-view="inicio"><svg class="ui-icon"><use href="#icon-home"/></svg>Inicio</button>
+        <button class="nav-item" data-view="menu"><svg class="ui-icon"><use href="#icon-cup"/></svg>Menú<span class="nav-badge">18</span></button>
+        <button class="nav-item" data-view="pedidos"><svg class="ui-icon"><use href="#icon-bag"/></svg>Pedidos<span class="nav-badge">7</span></button>
+        <p class="nav-label">Gestión</p>
+        <button class="nav-item" data-view="ventas"><svg class="ui-icon"><use href="#icon-chart"/></svg>Ventas</button>
+        <button class="nav-item" data-view="reservas"><svg class="ui-icon"><use href="#icon-calendar"/></svg>Reservas</button>
+      </nav>
+      <div class="sidebar-foot">
+        <b>estación b</b>
+        Av. San Martín 450 · San Luis<br>
+        Datos de demostración · v0.1
+      </div>
+    </aside>
+
+    <!-- Contenido -->
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Inicio</h1>
+          <div class="subtitle" id="view-subtitle">Resumen general del local</div>
+        </div>
+        <div class="topbar-right">
+          <label class="search"><svg class="ui-icon" style="color:var(--faint)"><use href="#icon-search"/></svg><input id="global-search" type="search" placeholder="Buscar producto, pedido…" autocomplete="off"></label>
+          <button class="icon-btn" aria-label="Notificaciones"><svg class="ui-icon"><use href="#icon-bell"/></svg><span class="dot"></span></button>
+          <div class="topbar-avatar">EB</div>
+        </div>
+      </header>
+
+      <main class="wrap content">
+        <!-- ============ INICIO ============ -->
+        <section class="view active" id="view-inicio">
+          <div class="grid-kpi" id="kpis"></div>
+          <div class="row-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Ventas de la semana</h2>
+                <span class="hint">Últimos 7 días · datos demo</span>
+              </div>
+              <div class="bar-chart" id="week-chart"></div>
+            </div>
+            <div class="stack">
+              <div class="panel open-card">
+                <span class="pulse"></span>
+                <div>
+                  <h3>Local abierto</h3>
+                  <p>Cierra hoy a las 20:30 · Equipo: 4 personas en turno</p>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h2>Hoy en el local</h2><span class="hint">martes 8 dic</span></div>
+                <div class="top-list" id="today-mini"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Más vendidos</h2><a class="link-more" href="#" data-goto="menu">Ver menú →</a></div>
+              <div class="top-list" id="top-products"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Ventas por categoría</h2><span class="hint">este mes</span></div>
+              <div class="donut-wrap">
+                <div class="donut" id="donut"><div class="donut-center" id="donut-center"></div></div>
+                <div class="legend" id="donut-legend"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Pedidos recientes</h2><a class="link-more" href="#" data-goto="pedidos">Ver todos →</a></div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th></tr></thead>
+                <tbody id="recent-orders"></tbody>
+              </table></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Próximas reservas</h2><a class="link-more" href="#" data-goto="reservas">Ver agenda →</a></div>
+              <div class="top-list" id="next-reservations"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MENÚ ============ -->
+        <section class="view" id="view-menu">
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-head">
+              <h2>Productos del menú</h2>
+              <div class="filters" id="menu-filters"></div>
+            </div>
+            <div class="menu-grid" id="menu-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============ PEDIDOS ============ -->
+        <section class="view" id="view-pedidos">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Pedidos del día</h2>
+              <div class="filters" id="order-filters"></div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th></tr></thead>
+              <tbody id="orders-body"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ============ VENTAS ============ -->
+        <section class="view" id="view-ventas">
+          <div class="grid-kpi" id="sales-kpis"></div>
+          <div class="row-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Últimos 14 días</h2><span class="hint">monto vendido por día</span></div>
+              <div class="bar-chart" id="sales-chart" style="height:220px"></div>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-head"><h2>Categorías del mes</h2><span class="hint">% de ventas</span></div>
+                <div class="top-list" id="sales-cats"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h2>Métodos de pago</h2><span class="hint">este mes</span></div>
+                <div class="top-list" id="pay-methods"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ RESERVAS ============ -->
+        <section class="view" id="view-reservas">
+          <div class="panel" style="margin-bottom:14px">
+            <div class="panel-head"><h2>Agenda de mesas</h2><span class="hint">reservas confirmadas · datos demo</span></div>
+            <div class="day-strip" id="day-strip"></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table>
+              <thead><tr><th>Hora</th><th>Reserva</th><th>Comensales</th><th>Mesa</th><th>Ocasión</th><th>Estado</th></tr></thead>
+              <tbody id="reservations-body"></tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <p class="footer-note">estación b · panel de demostración — todos los datos son ficticios</p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /* ================= DATOS FALSOS ================= */
+    const money = v => '$' + Number(v).toLocaleString('es-AR');
+    const moneyK = v => v >= 1000 ? '$' + (v/1000).toLocaleString('es-AR',{maximumFractionDigits:1}) + 'k' : '$' + v;
+
+    const KPI = [
+      {icon:'icon-coin', label:'Ventas de hoy', value:'$84.500', delta:'+12,4%', up:true, sub:'vs. mismo día semana pasada'},
+      {icon:'icon-bag', label:'Pedidos', value:'47', delta:'+8,1%', up:true, sub:'31 retiro · 16 en mesa'},
+      {icon:'icon-users', label:'Clientes nuevos', value:'23', delta:'+15,7%', up:true, sub:'18 por Instagram, 5 recomendados'},
+      {icon:'icon-receipt', label:'Ticket promedio', value:'$1.797', delta:'-2,3%', up:false, sub:'12 productos por ticket en almuerzo'}
+    ];
+
+    const VENTAS_SEMANA = [
+      {d:'Mar', v:61200},{d:'Mié', v:54800},{d:'Jue', v:72400},{d:'Vie', v:96800},
+      {d:'Sáb', v:112300},{d:'Dom', v:89400},{d:'Hoy', v:84500, hoy:true}
+    ];
+
+    const HOY_LOCAL = [
+      {t:'Desayuno completo', n:'14 vendidos', icon:'icon-cake'},
+      {t:'Capuchino', n:'21 vendidos', icon:'icon-cup'},
+      {t:'Sánguche de pollo', n:'9 vendidos', icon:'icon-bag'},
+      {t:'Milanesa napolitana', n:'6 vendidos', icon:'icon-receipt'}
+    ];
+
+    const TOP_PRODUCTOS = [
+      {n:'Capuchino', c:'Cafetería', v:186, pct:100},
+      {n:'Desayuno completo', c:'Desayunos', v:142, pct:76},
+      {n:'Medialunas docena', c:'Panadería', v:98, pct:53},
+      {n:'Sánguche de pollo', c:'Almuerzos', v:87, pct:47},
+      {n:'Tiramisú', c:'Postres', v:64, pct:34}
+    ];
+
+    const CATEGORIAS = [
+      {n:'Cafetería', p:38, c:'#d0aa5b'},
+      {n:'Desayunos', p:24, c:'#8a6a24'},
+      {n:'Almuerzos', p:18, c:'#6e91c6'},
+      {n:'Meriendas', p:12, c:'#23c967'},
+      {n:'Postres', p:8, c:'#e05b4b'}
+    ];
+
+    const PAGOS = [
+      {n:'Transferencia', v:42, pct:46},
+      {n:'Efectivo', v:31, pct:34},
+      {n:'Mercado Pago', v:14, pct:15},
+      {n:'Cuenta corriente', v:5, pct:5}
+    ];
+
+    const VENTAS_14 = [42,58,39,64,71,55,88,46,62,79,68,91,74,84];
+    const VENTAS_14_DIAS = ['25','26','27','28','29','30','1','2','3','4','5','6','7','8'];
+
+    const MENU = [
+      {cat:'Cafetería', items:[
+        {n:'Espresso', d:'Doble shot de blend propio, tueste medio.', p:2800, st:'ok'},
+        {n:'Cortado', d:'Espresso con leche texturizada.', p:3000, st:'ok'},
+        {n:'Capuchino', d:'Espresso, leche vaporizada y espuma de cacao.', p:4200, st:'ok'},
+        {n:'Flat white', d:'Ristretto doble con microespuma sedosa.', p:5000, st:'ok'},
+        {n:'Café con leche', d:'Preparado en jarra, ideal para acompañar.', p:3800, st:'ok'},
+        {n:'Submarino', d:'Chocolate en hebras que se derrite en leche caliente.', p:6500, st:'low'},
+        {n:'Té chai latte', d:'Chai especiado con leche y espuma.', p:4600, st:'ok'}
+      ]},
+      {cat:'Desayunos', items:[
+        {n:'Desayuno completo', d:'2 medialunas, café con leche, jugo y manteca.', p:9500, st:'ok'},
+        {n:'Tostada con palta y huevo', d:'Pan de masa madre, palta, huevo poché y sésamo.', p:7500, st:'ok'},
+        {n:'Bowl de yogurt y granola', d:'Yogur griego, granola casera, frutillas y miel.', p:6800, st:'low'},
+        {n:'Rollo de canela', d:'Hojaldre con canela y azúcar impalpable.', p:4000, st:'out'},
+        {n:'Pan de la casa con manteca', d:'Feta de pan artesanal con manteca salada.', p:3500, st:'ok'}
+      ]},
+      {cat:'Almuerzos', items:[
+        {n:'Milanesa napolitana', d:'Milanesa de ternera, salsa, jamón y queso gratinado, papas.', p:11500, st:'ok'},
+        {n:'Sánguche de pollo', d:'Pechuga grillada, panceta, huevo y chimichurri.', p:8900, st:'ok'},
+        {n:'Ensalada César', d:'Lechuga, pollo grillado, parmesano, crotones y dressing.', p:9800, st:'ok'},
+        {n:'Pasta del día', d:'Rotación diaria: sorrentinos de calabaza o ñoquis.', p:9200, st:'low'},
+        {n:'Hamburguesa completa', d:'Medallón de carne, cheddar, panceta, papas rústicas.', p:10500, st:'ok'}
+      ]},
+      {cat:'Meriendas', items:[
+        {n:'Picada para dos', d:'Tabla con fiambres, quesos, aceitunas y dips.', p:14000, st:'ok'},
+        {n:'Medialunas dulces', d:'Docena surtida: manteca, crema, vigilante y chocolate.', p:6500, st:'ok'},
+        {n:'Alfajor de maicena', d:'Relleno de dulce de leche, bañado en chocolate.', p:2800, st:'ok'},
+        {n:'Tabla de quesos', d:'Selección de 4 quesos con membrillo y nueces.', p:11000, st:'low'}
+      ]},
+      {cat:'Postres', items:[
+        {n:'Tiramisú', d:'Clásico con café y mascarpone, porción individual.', p:6500, st:'ok'},
+        {n:'Lemon pie', d:'Crema de limón con merengue italiano.', p:6000, st:'ok'},
+        {n:'Brownie con helado', d:'Brownie tibio, helado de vainilla y salsa de chocolate.', p:7500, st:'ok'},
+        {n:'Cheesecake de frutos rojos', d:'Base de galleta, crema suave y coulis.', p:7000, st:'low'}
+      ]}
+    ];
+
+    const ORDENES = [
+      {id:'EB-1042', c:'María González', d:'2× Capuchino · 1× Tostada con palta', pago:'Transferencia', t:15200, h:'12:48', e:'pending'},
+      {id:'EB-1041', c:'Juan Pereyra', d:'1× Milanesa napolitana · 2× Agua', pago:'Efectivo', t:13800, h:'12:35', e:'preparing'},
+      {id:'EB-1040', c:'Lucía Fernández', d:'Desayuno completo ×2', pago:'Mercado Pago', t:19000, h:'12:21', e:'ready'},
+      {id:'EB-1039', c:'Martín Suárez', d:'Picada para dos · 2× Cerveza', pago:'Transferencia', t:22400, h:'12:02', e:'done'},
+      {id:'EB-1038', c:'Sofía Ríos', d:'Flat white · Tiramisú', pago:'Cuenta corriente', t:11600, h:'11:47', e:'done'},
+      {id:'EB-1037', c:'Diego Luna', d:'Hamburguesa completa · Papas', pago:'Efectivo', t:13200, h:'11:30', e:'done'},
+      {id:'EB-1036', c:'Camila Vera', d:'Submarino · Medialunas dulces', pago:'Mercado Pago', t:12900, h:'11:12', e:'cancelled'},
+      {id:'EB-1035', c:'Pedro Sosa', d:'Sánguche de pollo · Jugo', pago:'Transferencia', t:10900, h:'10:55', e:'done'},
+      {id:'EB-1034', c:'Ana Martínez', d:'Desayuno completo · Café con leche', pago:'Efectivo', t:13300, h:'10:31', e:'done'},
+      {id:'EB-1033', c:'Facundo Gil', d:'4× Espresso (mesa 5)', pago:'Efectivo', t:11200, h:'10:14', e:'done'}
+    ];
+
+    const ESTADOS = {pending:'Pendiente', preparing:'Preparando', ready:'Listo', done:'Entregado', cancelled:'Cancelado'};
+
+    const RESERVAS = {
+      'lun 8': [
+        {h:'12:30', n:'Carla Núñez', p:2, m:'Mesa 2', oc:'Cumpleaños', e:'done'},
+        {h:'13:00', n:'Restaurante visita', p:8, m:'Salón completo', oc:'Evento', e:'done'},
+        {h:'19:30', n:'Familia Acosta', p:4, m:'Mesa 5', oc:'Cena', e:'ready'},
+        {h:'20:30', n:'Nicolás Britez', p:2, m:'Mesa 1', oc:'—', e:'pending'}
+      ],
+      'mar 9': [
+        {h:'08:30', n:'Empleados turno mañana', p:3, m:'Mesa 3', oc:'Reunión', e:'pending'},
+        {h:'13:15', n:'Laura Medina', p:2, m:'Mesa 4', oc:'—', e:'pending'},
+        {h:'20:00', n:'Cumpleaños de Juli', p:6, m:'Salón completo', oc:'Cumpleaños', e:'pending'},
+        {h:'21:00', n:'Martín y amigos', p:4, m:'Mesa 6', oc:'—', e:'pending'}
+      ],
+      'mie 10': [
+        {h:'09:00', n:'Club de lectura', p:5, m:'Salón completo', oc:'Reunión mensual', e:'pending'},
+        {h:'13:00', n:'Sandra Paz', p:2, m:'Mesa 2', oc:'—', e:'pending'},
+        {h:'20:30', n:'Aniversario pareja', p:2, m:'Mesa 1', oc:'Aniversario', e:'pending'}
+      ]
+    };
+    const DIAS = [['lun 8','Lun','8'],['mar 9','Mar','9'],['mie 10','Mié','10']];
+
+    /* ================= RENDER ================= */
+    const $ = id => document.getElementById(id);
+
+    function badge(e){ return `<span class="badge ${e}">${ESTADOS[e]}</span>`; }
+
+    function renderKpis(){
+      $('kpis').innerHTML = KPI.map(k=>`
+        <div class="kpi">
+          <div class="kpi-label"><svg class="ui-icon"><use href="#${k.icon}"/></svg>${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <span class="kpi-delta ${k.up?'up':'down'}">${k.up?'▲':'▼'} ${k.delta}</span>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>`).join('');
+    }
+
+    function renderWeekChart(){
+      const max = Math.max(...VENTAS_SEMANA.map(d=>d.v));
+      $('week-chart').innerHTML = VENTAS_SEMANA.map(d=>`
+        <div class="bar-col"><b>${moneyK(d.v)}</b><div class="bar ${d.hoy?'today':''}" style="height:${Math.max(6,d.v/max*100)}%"></div><span>${d.d}</span></div>`).join('');
+      const max14 = Math.max(...VENTAS_14);
+      $('sales-chart').innerHTML = VENTAS_14.map((v,i)=>`
+        <div class="bar-col"><b>${moneyK(v*1000)}</b><div class="bar ${i===VENTAS_14.length-1?'today':'dim'}" style="height:${Math.max(6,v/max14*100)}%"></div><span>${VENTAS_14_DIAS[i]}</span></div>`).join('');
+    }
+
+    function renderTodayMini(){
+      $('today-mini').innerHTML = HOY_LOCAL.map(t=>`
+        <div class="top-item">
+          <span class="top-rank" style="color:var(--muted)"><svg class="ui-icon" style="width:14px;height:14px"><use href="#${t.icon}"/></svg></span>
+          <div class="top-name"><strong>${t.t}</strong><small>${t.n}</small></div>
+        </div>`).join('');
+    }
+
+    function renderTopProducts(){
+      $('top-products').innerHTML = TOP_PRODUCTOS.map((p,i)=>`
+        <div class="top-item">
+          <span class="top-rank">${i+1}</span>
+          <div class="top-name"><strong>${p.n}</strong><small>${p.c}</small></div>
+          <div class="top-bar"><i style="width:${p.pct}%"></i></div>
+          <span class="top-val">${p.v} u.</span>
+        </div>`).join('');
+    }
+
+    function renderDonut(){
+      let acc = 0;
+      const stops = CATEGORIAS.map(c=>{const s=`${acc}% ${acc+c.p}%`;acc+=c.p;return `${c.c} ${s}`;}).join(',');
+      $('donut').style.background = `conic-gradient(${stops})`;
+      $('donut-center').innerHTML = `<div><b>100%</b><small>ventas</small></div>`;
+      $('donut-legend').innerHTML = CATEGORIAS.map(c=>`
+        <div class="legend-item"><span class="legend-dot" style="background:${c.c}"></span><span>${c.n}</span><b>${c.p}%</b></div>`).join('');
+    }
+
+    function renderSalesCats(){
+      $('sales-cats').innerHTML = CATEGORIAS.map(c=>`
+        <div class="top-item">
+          <span class="legend-dot" style="background:${c.c};width:10px;height:10px;border-radius:3px"></span>
+          <div class="top-name"><strong>${c.n}</strong></div>
+          <div class="top-bar"><i style="width:${c.p*2.4}%;background:${c.c}"></i></div>
+          <span class="top-val">${c.p}%</span>
+        </div>`).join('');
+      $('pay-methods').innerHTML = PAGOS.map(p=>`
+        <div class="top-item">
+          <div class="top-name"><strong>${p.n}</strong></div>
+          <div class="top-bar"><i style="width:${p.pct*2}%"></i></div>
+          <span class="top-val">${p.v}%</span>
+        </div>`).join('');
+    }
+
+    function renderOrders(filter='all'){
+      const list = filter==='all' ? ORDENES : ORDENES.filter(o=>o.e===filter);
+      $('orders-body').innerHTML = list.length ? list.map(o=>`
+        <tr>
+          <td class="cell-main"><strong>${o.id}</strong><small>${o.h} hs · ${o.pago}</small></td>
+          <td class="cell-main"><strong>${o.c}</strong></td>
+          <td style="max-width:280px"><small style="color:var(--muted)">${o.d}</small></td>
+          <td class="money">${money(o.t)}</td>
+          <td>${badge(o.e)}</td>
+        </tr>`).join('') : '<tr><td colspan="5"><div class="empty">No hay pedidos con este estado.</div></td></tr>';
+      $('recent-orders').innerHTML = ORDENES.slice(0,5).map(o=>`
+        <tr>
+          <td class="cell-main"><strong>${o.id}</strong><small>${o.h} hs</small></td>
+          <td class="cell-main"><strong>${o.c}</strong></td>
+          <td style="max-width:220px"><small style="color:var(--muted)">${o.d}</small></td>
+          <td class="money">${money(o.t)}</td>
+          <td>${badge(o.e)}</td>
+        </tr>`).join('');
+    }
+
+    function renderOrderFilters(){
+      const opts = [['all','Todos'],['pending','Pendientes'],['preparing','Preparando'],['ready','Listos'],['done','Entregados']];
+      $('order-filters').innerHTML = opts.map(([k,l])=>`<button class="chip ${k==='all'?'active':''}" data-filter="${k}">${l}</button>`).join('');
+      $('order-filters').querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+        $('order-filters').querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+        ch.classList.add('active'); renderOrders(ch.dataset.filter);
+      }));
+    }
+
+    function renderMenu(){
+      const cats = ['Todos', ...MENU.map(c=>c.cat)];
+      $('menu-filters').innerHTML = cats.map((c,i)=>`<button class="chip ${i===0?'active':''}" data-cat="${c}">${c}</button>`).join('');
+      $('menu-filters').querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+        $('menu-filters').querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+        ch.classList.add('active'); renderMenuGrid(ch.dataset.cat);
+      }));
+      renderMenuGrid('Todos');
+    }
+
+    function renderMenuGrid(cat){
+      const q = ($('global-search').value||'').toLowerCase();
+      let html = '';
+      MENU.forEach(group=>{
+        if(cat!=='Todos' && group.cat!==cat) return;
+        const items = group.items.filter(i=>!q || i.n.toLowerCase().includes(q) || i.d.toLowerCase().includes(q));
+        if(!items.length) return;
+        html += `<div style="grid-column:1/-1;margin-top:6px"><span class="kicker" style="color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase">${group.cat}</span></div>`;
+        html += items.map(i=>`
+          <article class="dish">
+            <div class="dish-top">
+              <div><h3>${i.n}</h3><span class="cat">${group.cat}</span></div>
+              <span class="dish-price">${money(i.p)}</span>
+            </div>
+            <p>${i.d}</p>
+            <div class="dish-foot">
+              <span class="dish-stock ${i.st}">${i.st==='ok'?'Disponible':i.st==='low'?'Poco stock':'Agotado'}</span>
+              <span class="hint" style="font-size:10px;color:var(--faint)">ID EB-${i.n.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%900+100}</span>
+            </div>
+          </article>`).join('');
+      }).join('');
+      $('menu-grid').innerHTML = html || '<div class="empty" style="grid-column:1/-1">Sin resultados para esa búsqueda.</div>';
+    }
+
+    function renderReservations(day){
+      const list = RESERVAS[day] || [];
+      $('reservations-body').innerHTML = list.length ? list.map(r=>`
+        <tr>
+          <td class="cell-main"><strong>${r.h}</strong><small>hs</small></td>
+          <td class="cell-main"><strong>${r.n}</strong><small>${r.m}</small></td>
+          <td>${r.p} personas</td>
+          <td>${r.m}</td>
+          <td><small style="color:var(--muted)">${r.oc}</small></td>
+          <td>${badge(r.e==='pending'?'pending':r.e==='ready'?'ready':'done')}</td>
+        </tr>`).join('') : '<tr><td colspan="6"><div class="empty">Sin reservas para este día.</div></td></tr>';
+    }
+
+    function renderDayStrip(){
+      $('day-strip').innerHTML = DIAS.map(([k,l,n])=>`
+        <button class="day-chip ${k===DIAS[0][0]?'active':''}" data-day="${k}"><small>${l}</small><b>${n}</b></button>`).join('');
+      $('day-strip').querySelectorAll('.day-chip').forEach(ch=>ch.addEventListener('click',()=>{
+        $('day-strip').querySelectorAll('.day-chip').forEach(c=>c.classList.remove('active'));
+        ch.classList.add('active'); renderReservations(ch.dataset.day);
+      }));
+      renderReservations(DIAS[0][0]);
+      $('next-reservations').innerHTML = DIAS.flatMap(([k])=>RESERVAS[k].slice(0,3).map(r=>({d:k,...r})))
+        .slice(0,5).map(r=>`
+        <div class="top-item">
+          <span class="top-rank"><svg class="ui-icon" style="width:14px;height:14px"><use href="#icon-clock"/></svg></span>
+          <div class="top-name"><strong>${r.n}</strong><small>${r.d} · ${r.h} hs · ${r.p} pers.</small></div>
+          <span class="badge ${r.e==='pending'?'pending':'ready'}" style="font-size:9px;padding:3px 8px">${r.e==='pending'?'Confirmada':'Próxima'}</span>
+        </div>`).join('');
+    }
+
+    /* ================= NAVEGACIÓN ================= */
+    const TITLES = {
+      inicio:['Inicio','Resumen general del local'],
+      menu:['Menú','Productos, categorías y disponibilidad'],
+      pedidos:['Pedidos','Pedidos del día y su estado'],
+      ventas:['Ventas','Números y categorías del mes'],
+      reservas:['Reservas','Agenda de mesas del local']
+    };
+
+    document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{
+      const v = btn.dataset.view;
+      document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b===btn));
+      document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+      $('view-title').textContent = TITLES[v][0];
+      $('view-subtitle').textContent = TITLES[v][1];
+    }));
+
+    document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault();
+      const btn = document.querySelector(`.nav-item[data-view="${a.dataset.goto}"]`);
+      if(btn) btn.click();
+    }));
+
+    $('global-search').addEventListener('input',()=>{
+      const active = document.querySelector('.view.active');
+      if(active.id==='view-menu') renderMenuGrid(document.querySelector('#menu-filters .chip.active').dataset.cat);
+    });
+
+    /* ================= INIT ================= */
+    renderKpis(); renderWeekChart(); renderTodayMini(); renderTopProducts();
+    renderDonut(); renderSalesCats(); renderSalesKpis(); renderOrders();
+    renderOrderFilters(); renderMenu(); renderDayStrip();
+
+    function renderSalesKpis(){
+      $('sales-kpis').innerHTML = [
+        {icon:'icon-coin', label:'Ventas del mes', value:'$1.284.300', delta:'+9,8%', up:true, sub:'meta mensual: 82% cumplida'},
+        {icon:'icon-trending', label:'Mejor día', value:'Sábado', delta:'$112.300', up:true, sub:'12 dic · último sábado'},
+        {icon:'icon-users', label:'Comensales promedio', value:'38/día', delta:'+4,2', up:true, sub:'turno mañana + noche'},
+        {icon:'icon-star', label:'Valoración Google', value:'4,7', delta:'+0,2', up:true, sub:'312 reseñas · respuesta 98%'}
+      ].map(k=>`
+        <div class="kpi">
+          <div class="kpi-label"><svg class="ui-icon"><use href="#${k.icon}"/></svg>${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <span class="kpi-delta ${k.up?'up':'down'}">▲ ${k.delta}</span>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>`).join('');
+    }
+  </script>
+</body>
+</html>
